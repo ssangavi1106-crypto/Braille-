@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", "Noto Sans Tamil", system-ui, sans-serif;
+  --font-sans: "Public Sans", "Noto Sans Tamil", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes fadeUpIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(2deg);
+  }
+}
+
+@keyframes scanSweep {
+  0% {
+    transform: translateY(-10%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110%);
+    opacity: 0;
+  }
+}
+
+@keyframes cellPop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes gradientFlow {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes waveBounce {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes prismGlow {
+  0%, 100% {
+    box-shadow: 0 6px 18px rgba(4, 120, 87, 0.24);
+  }
+  33% {
+    box-shadow: 0 8px 24px rgba(15, 118, 110, 0.28);
+  }
+  66% {
+    box-shadow: 0 8px 24px rgba(180, 83, 9, 0.28);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUpIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-up-delay {
+  animation: fadeUpIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 3.2s ease-in-out infinite;
+}
+
+.animate-scan-sweep {
+  animation: scanSweep 1.7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-cell-pop {
+  animation: cellPop 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-gradient-flow {
+  background-size: 220% 220%;
+  animation: gradientFlow 7s ease infinite;
+}
+
+.animate-gradient-slow {
+  background-size: 260% 260%;
+  animation: gradientFlow 16s ease infinite;
+}
+
+.animate-wave-bar {
+  transform-origin: bottom;
+  animation: waveBounce 0.72s ease-in-out infinite;
+}
+
+.animate-soft-glow {
+  animation: prismGlow 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-up,
+  .animate-fade-up-delay,
+  .animate-float-gentle,
+  .animate-scan-sweep,
+  .animate-cell-pop,
+  .animate-gradient-flow,
+  .animate-gradient-slow,
+  .animate-wave-bar,
+  .animate-soft-glow {
+    animation: none !important;
+  }
+}

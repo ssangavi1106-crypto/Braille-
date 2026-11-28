@@ -1,0 +1,6 @@
+{
+  "name": "DotVoice",
+  "description": "Upload or capture a photo of Braille text to detect words and convert them into natural Tamil or English voice speech.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
